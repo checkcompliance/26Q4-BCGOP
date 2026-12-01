@@ -380,7 +380,8 @@ body.narrow .doc{padding:22px 18px}
 .bvs.pd .n{position:absolute;left:8px;font-size:11px}.bvs.pd .tl{position:absolute;left:28px;font-size:10px;white-space:nowrap}.bvs.pd .stars{position:absolute;right:3px;font-size:12px;letter-spacing:1px;z-index:2;background:#1f3a5f;padding-left:2px}
 .bvred{position:absolute;z-index:3;top:18px;bottom:0;width:2px;background:#a32d2d;left:calc(160px + (100% - 160px) * var(--x))}
 .bvred span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font:700 12px 'Segoe UI',sans-serif;color:#a32d2d}
-.bvdiv{margin:2px 0;--L:160px}.bvdiv .ln{border-top:2px solid #14213d;margin:2px 0}
+.bvdiv{margin:2px 0;--L:160px}.bvdiv .lb{display:inline-block;text-align:center}.bvdiv .ar{display:block;font-size:13px;line-height:1.1;color:#14213d}
+.bvdiv .ln{border-top:2px solid #14213d;margin:2px 0}
 .bvdiv .up,.bvdiv .dn{margin-left:calc(var(--L) + (100% - var(--L)) * var(--x) + 8px);text-align:right;font:700 12px/1.25 'Segoe UI',sans-serif;color:#14213d}.bvdiv .up i{font:italic 400 11px 'Segoe UI',sans-serif}
 
 .bvnote{font:12px 'Segoe UI',sans-serif;color:#445;margin:8px 0 0}
@@ -458,7 +459,7 @@ function bvChart(i){ const B=i.bv, T=B.T, M=B.max, G="#4ade80", Y="#facc15";
     return `<div class="bvr"><div class="bvn${(B.bold||[]).includes(nm)?" b":""}">${esc(nm)} (${t})</div><div class="bvbar" style="width:${(t/M*100).toFixed(2)}%">`+
       `<div class="bvs pd" style="flex:${a} 0 0"><span class="n">${a}</span>${tie?`<span class="tl"><span class="tlL">${esc(B.tie)}</span><span class="tlS">Tie</span></span>`:""}${st?`<span class="stars">${st}</span>`:""}</div>`+
       (o?`<div class="bvs bxs" style="flex:${o} 0 0"><span${nd(T+o/2)}>${o}</span></div>`:"")+(al?`<div class="bvs al" style="flex:${al} 0 0"><span${nd(ed+al/2)}>${al}</span></div>`:"")+`</div></div>`+
-      (nm===B.cut?`<div class="bvdiv"><div class="up">Would have been elected<br><i>without Delegates-at-large voting</i></div><div class="ln"></div><div class="dn">Would not have been elected</div></div>`:""); };
+      (nm===B.cut?`<div class="bvdiv"><div class="up"><span class="lb"><span class="ar">▲</span>Would have been elected<br><i>without Delegates-at-large voting</i></span></div><div class="ln"></div><div class="dn"><span class="lb">Would not have been elected<span class="ar">▼</span></span></div></div>`:""); };
   return `<div class="rcc"><div class="bvt">${esc(i.k)}<i>${inline(B.sub)}</i></div>
   ${B.lede?`<div class="bvlede">${inline(B.lede)}</div>`:""}
   <ul class="bvb">${B.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
