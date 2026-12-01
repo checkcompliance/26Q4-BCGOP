@@ -384,7 +384,7 @@ body.narrow .doc{padding:22px 18px}
 .bvdiv .up{position:absolute;right:0;bottom:4px;background:rgba(255,255,255,.92);padding:1px 0 1px 6px;z-index:4;text-align:right;font:700 12px/1.25 'Segoe UI',sans-serif;color:#14213d}.bvdiv .up i{font:italic 400 11px 'Segoe UI',sans-serif}
 .bvdiv .dn{position:absolute;right:0;top:4px;background:rgba(255,255,255,.92);padding:1px 0 1px 6px;z-index:4;font:700 12px 'Segoe UI',sans-serif;color:#14213d}
 .bvnote{font:12px 'Segoe UI',sans-serif;color:#445;margin:8px 0 0}
-@media(max-width:560px){.tlL{display:none}.tlS{display:inline}.bvs.pd .tl{left:21px}.bvs.pd .n{left:4px}.bvs.pd .stars{font-size:10px;letter-spacing:0;right:1px}.bvr{grid-template-columns:105px 1fr;gap:6px}.bvn{font-size:11px}.bvred{left:calc(111px + (100% - 111px) * var(--x))}.bvdiv .up,.bvdiv .dn{font-size:10px}.bvdiv .up i{font-size:9.5px}}
+@media(max-width:560px){.tlL{display:none}.tlS{display:inline}.bvs.pd .tl{left:21px}.bvs.pd .n{left:4px}.bvs.pd .stars{font-size:10px;letter-spacing:0;right:1px}.bvr{grid-template-columns:105px 1fr;gap:6px}.bvn{font-size:11px}.bvred{left:calc(111px + (100% - 111px) * var(--x))}.bvdiv .up,.bvdiv .dn{font-size:10px;max-width:128px;text-align:right;line-height:1.2}.bvdiv .up br{display:none}.bvdiv .up i{font-size:9.5px}}
 
 html,body{height:auto!important;overflow:auto!important}
 body{display:block!important;background:#f4f6fb;margin:0}
@@ -458,7 +458,7 @@ function bvChart(i){ const B=i.bv, T=B.T, M=B.max, G="#4ade80", Y="#facc15";
     return `<div class="bvr"><div class="bvn${(B.bold||[]).includes(nm)?" b":""}">${esc(nm)} (${t})</div><div class="bvbar" style="width:${(t/M*100).toFixed(2)}%">`+
       `<div class="bvs pd" style="flex:${a} 0 0"><span class="n">${a}</span>${tie?`<span class="tl"><span class="tlL">${esc(B.tie)}</span><span class="tlS">Tie</span></span>`:""}${st?`<span class="stars">${st}</span>`:""}</div>`+
       (o?`<div class="bvs bxs" style="flex:${o} 0 0"><span${nd(T+o/2)}>${o}</span></div>`:"")+(al?`<div class="bvs al" style="flex:${al} 0 0"><span${nd(ed+al/2)}>${al}</span></div>`:"")+`</div></div>`+
-      (nm===B.cut?`<div class="bvdiv"><div class="up">Elected <i>without</i><br><i>Delegates-at-large voting</i></div><div class="dn">Not elected</div></div>`:""); };
+      (nm===B.cut?`<div class="bvdiv"><div class="up">Would have been elected <i>without</i> <br><i>Delegates-at-large voting</i></div><div class="dn">Would not have been elected</div></div>`:""); };
   return `<div class="rcc"><div class="bvt">${esc(i.k)}<i>${inline(B.sub)}</i></div>
   ${B.lede?`<div class="bvlede">${inline(B.lede)}</div>`:""}
   <ul class="bvb">${B.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
