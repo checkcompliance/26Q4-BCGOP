@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>2026 Berrien County GOP Fall County Convention: Full Video</title>
+<style>
+html,body{margin:0;background:#0b0b0c;color:#eee;font:15px/1.4 Arial,Helvetica,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:14px 12px 30px}
+h1{font-size:17px;margin:0 0 4px}.sub{color:#9aa0a6;font-size:13px;margin:0 0 12px}
+.stage{position:relative;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:9/16;max-height:78vh;margin:0 auto}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.stage video.off{visibility:hidden}
+.bar{display:flex;align-items:center;gap:10px;margin:10px 0 0}
+.bar button{all:unset;cursor:pointer;background:#2a2b2e;border-radius:6px;padding:7px 11px;font-weight:700;color:#fff;min-width:22px;text-align:center}
+.bar button:hover{background:#3a3b3f}
+#seek{flex:1;accent-color:#c62828;cursor:pointer}
+#time{font-variant-numeric:tabular-nums;color:#cfd1d4;font-size:13px;white-space:nowrap}
+.big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.big span{background:rgba(0,0,0,.55);border-radius:50%;width:74px;height:74px;display:flex;align-items:center;justify-content:center;font-size:30px;padding-left:5px;box-sizing:border-box}
+.big.hide{display:none}
+</style></head><body><div class="wrap">
+<h1>2026 Berrien County GOP Fall County Convention</h1>
+<p class="sub">Full video, November 19, 2026 · 1:26:39</p>
+<div class="stage" id="stage"><video id="v0" playsinline preload="auto"></video><video id="v1" class="off" playsinline preload="auto" muted></video><div class="big" id="big"><span>▶</span></div></div>
+<div class="bar"><button id="pp" aria-label="Play">▶</button><input id="seek" type="range" min="0" max="5199" step="1" value="0" aria-label="Seek"><span id="time">0:00 / 86:39</span><button id="mute" aria-label="Mute">🔊</button><button id="fs" aria-label="Full screen">⛶</button></div>
+</div>
+<script>
+(function(){
+const PART=180, N=29, LAST=159.07, TOTAL=PART*(N-1)+LAST;
+const src=i=>"p"+String(i).padStart(3,"0")+".mp4";
+const vids=[document.getElementById("v0"),document.getElementById("v1")];
+let cur=0, idx=0, playing=false, dragging=false, muted=false;
+const pp=document.getElementById("pp"), seek=document.getElementById("seek"), time=document.getElementById("time"), big=document.getElementById("big");
+const fmt=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x};
+const A=()=>vids[cur], B=()=>vids[1-cur];
+function preloadNext(){ if(idx+1<N){ const b=B(); const s=src(idx+1); if(!b.src.endsWith(s)){ b.src=s; b.load(); } } }
+function load(i,off,autoplay){ idx=i; const a=A(); const s=src(i);
+  const go=()=>{ a.currentTime=off||0; if(autoplay) a.play().catch(()=>{}); preloadNext(); };
+  if(a.src.endsWith(s) && a.readyState>0) go(); else { a.src=s; a.addEventListener("loadedmetadata",go,{once:true}); a.load(); } }
+function seekTo(t,autoplay){ t=Math.min(Math.max(0,t),TOTAL-0.5); const i=Math.min(N-1,Math.floor(t/PART)); load(i,t-i*PART,autoplay); update(t); }
+function update(t){ if(t===undefined) t=idx*PART+(A().currentTime||0); if(!dragging) seek.value=t; time.textContent=fmt(t)+" / "+fmt(TOTAL); }
+function setPlaying(p){ playing=p; pp.textContent=p?"❚❚":"▶"; pp.setAttribute("aria-label",p?"Pause":"Play"); big.classList.toggle("hide",p); }
+vids.forEach(v=>{
+  v.addEventListener("timeupdate",()=>{ if(v===A()) update(); });
+  v.addEventListener("play",()=>{ if(v===A()) setPlaying(true); });
+  v.addEventListener("pause",()=>{ if(v===A() && !v.ended) setPlaying(false); });
+  v.addEventListener("ended",()=>{ if(v!==A()) return;
+    if(idx+1>=N){ setPlaying(false); return; }
+    const b=B(); idx++; if(!b.src.endsWith(src(idx))){ b.src=src(idx); }
+    b.muted=muted; b.currentTime=0; b.classList.remove("off"); v.classList.add("off"); v.pause();
+    cur=1-cur; b.play().catch(()=>{}); preloadNext(); });
+  v.addEventListener("contextmenu",e=>e.preventDefault());
+});
+function toggle(){ const a=A(); if(a.paused){ if(!a.src) seekTo(+seek.value,true); else a.play().catch(()=>{}); } else a.pause(); }
+pp.onclick=toggle; big.onclick=toggle; vids.forEach(v=>v.onclick=toggle);
+seek.addEventListener("input",()=>{ dragging=true; time.textContent=fmt(+seek.value)+" / "+fmt(TOTAL); });
+seek.addEventListener("change",()=>{ dragging=false; seekTo(+seek.value, playing || !A().paused); });
+document.getElementById("mute").onclick=e=>{ muted=!muted; A().muted=muted; e.currentTarget.textContent=muted?"🔇":"🔊"; };
+document.getElementById("fs").onclick=()=>{ const s=document.getElementById("stage"); (document.fullscreenElement?document.exitFullscreen():(s.requestFullscreen||s.webkitRequestFullscreen).call(s)); };
+document.addEventListener("keydown",e=>{ if(e.target.tagName==="INPUT") return; if(e.key===" "){e.preventDefault();toggle();} if(e.key==="ArrowRight") seekTo(idx*PART+A().currentTime+10,!A().paused); if(e.key==="ArrowLeft") seekTo(idx*PART+A().currentTime-10,!A().paused); });
+const q=new URLSearchParams(location.search).get("t");
+const parseT=s=>{ if(!s) return 0; if(/^\d+$/.test(s)) return +s; const p=s.split(":").map(Number); return p.reduce((a,b)=>a*60+b,0); };
+A().classList.remove("off"); seekTo(parseT(q),false);
+})();
+</script></body></html>
